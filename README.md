@@ -19,7 +19,7 @@
 | 5. Modelling | Look-alike model: current holders vs never-banked, split by survey cluster. Logistic baseline → LightGBM → Platt calibration. | `src/models.py` |
 | 6. Evaluation | ROC-AUC, gains, lift, plus an out-of-sample check on lapsed account holders the model never saw. | figures 03–04 |
 | 7. Acquisition plan | Out-of-fold scores for every prospect; best channel by expected profit; national and county sizing with survey weights; pilot sample sizes. | `src/acquisition.py`, figures 05–07 |
-| 8. Deployment | Streamlit planner: score a prospect, change the economics, re-plan the country. | `app/` |
+| 8. Deployment | Gradio app on Hugging Face Spaces (plus a Streamlit version): score a prospect, change the economics, re-plan the country. | `app/`, `deploy/` |
 
 Full walkthrough with outputs: **[notebooks/kenya_bank_acquisition.ipynb](notebooks/kenya_bank_acquisition.ipynb)**
 
@@ -94,10 +94,13 @@ pip install -r requirements.txt
 # put 2024_Finaccess_Publicdata.dta in data/raw/ (see below)
 python -m src.pipeline        # figures, model, reports/metrics.json
 pytest -q
-streamlit run app/streamlit_app.py
+python app/gradio_app.py      # or: streamlit run app/streamlit_app.py
 ```
 
-The app uses only `models/acquisition_model.joblib` and `models/prospect_scores.csv`, so it deploys on Streamlit Community Cloud without the survey file. Set the main file to `app/streamlit_app.py`.
+Both apps use only `models/acquisition_model.joblib` and `models/prospect_scores.csv`, so they deploy without the survey file.
+
+- **Gradio (Hugging Face Spaces):** `python app/gradio_app.py` runs it locally. The workflow `.github/workflows/deploy-hf-space.yml` publishes it to a Hugging Face Space on every push to `main`. It needs one repository secret, `HF_TOKEN`, holding a Hugging Face access token with write permission.
+- **Streamlit Community Cloud:** set the main file to `app/streamlit_app.py`.
 
 ## Getting the data
 
@@ -107,7 +110,8 @@ Download the **FinAccess 2024 household survey public dataset (Stata)** from the
 
 ```
 src/        config, data, features, models, evaluation, acquisition economics, plots, pipeline
-app/        Streamlit planner
+app/        Gradio and Streamlit planners
+deploy/     Hugging Face Space config
 notebooks/  executed 8-step notebook
 models/     saved model and out-of-fold prospect scores
 reports/    metrics.json and figures
