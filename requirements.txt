@@ -11,4 +11,3 @@ jupyter>=1.0
 pyreadstat>=1.2
 pyarrow>=14
 statsmodels>=0.14
-gradio>=5
