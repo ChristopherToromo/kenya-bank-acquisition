@@ -1,0 +1,243 @@
+{
+  "dataset": {
+    "adults_interviewed": 19741,
+    "adults_represented_millions": 28.12,
+    "status_share_weighted": {
+      "Current": 0.2799,
+      "Lapsed": 0.1265,
+      "Never": 0.5935
+    },
+    "never_banked_millions": 16.69
+  },
+  "eda": {
+    "Wealth": {
+      "Highest": {
+        "Current": 0.509,
+        "Lapsed": 0.144,
+        "Never": 0.347
+      },
+      "Fourth": {
+        "Current": 0.389,
+        "Lapsed": 0.145,
+        "Never": 0.466
+      },
+      "Middle": {
+        "Current": 0.232,
+        "Lapsed": 0.143,
+        "Never": 0.625
+      },
+      "Second": {
+        "Current": 0.163,
+        "Lapsed": 0.129,
+        "Never": 0.708
+      },
+      "Lowest": {
+        "Current": 0.072,
+        "Lapsed": 0.067,
+        "Never": 0.862
+      }
+    },
+    "Area": {
+      "Rural": {
+        "Current": 0.205,
+        "Lapsed": 0.112,
+        "Never": 0.683
+      },
+      "Urban": {
+        "Current": 0.385,
+        "Lapsed": 0.146,
+        "Never": 0.468
+      }
+    },
+    "Age": {
+      "18-24": {
+        "Current": 0.181,
+        "Lapsed": 0.034,
+        "Never": 0.785
+      },
+      "25-34": {
+        "Current": 0.318,
+        "Lapsed": 0.132,
+        "Never": 0.55
+      },
+      "35-44": {
+        "Current": 0.317,
+        "Lapsed": 0.177,
+        "Never": 0.506
+      },
+      "45-54": {
+        "Current": 0.292,
+        "Lapsed": 0.195,
+        "Never": 0.513
+      },
+      "55+": {
+        "Current": 0.314,
+        "Lapsed": 0.149,
+        "Never": 0.537
+      }
+    },
+    "Digital": {
+      "Not digitally ready": {
+        "Current": 0.147,
+        "Lapsed": 0.122,
+        "Never": 0.731
+      },
+      "Smartphone + weekly internet": {
+        "Current": 0.441,
+        "Lapsed": 0.132,
+        "Never": 0.427
+      }
+    }
+  },
+  "split": {
+    "train": 12099,
+    "valid": 2608,
+    "test": 2583
+  },
+  "test_metrics": {
+    "logistic_regression": {
+      "roc_auc": 0.8916,
+      "pr_auc": 0.7827,
+      "brier": 0.1172,
+      "roc_auc_weighted": 0.888
+    },
+    "lightgbm_calibrated": {
+      "roc_auc": 0.8991,
+      "pr_auc": 0.7944,
+      "brier": 0.1138,
+      "roc_auc_weighted": 0.8984
+    },
+    "lightgbm_trees": 791
+  },
+  "lift": {
+    "top_decile_lift": 3.122,
+    "top_20pct_capture": 0.562
+  },
+  "lapsed_check": {
+    "auc_lapsed_vs_never": 0.7457,
+    "median_score": {
+      "Current": 0.651,
+      "Lapsed": 0.242,
+      "Never": 0.077
+    }
+  },
+  "plan": {
+    "assumptions": {
+      "value_per_account_kes": 1500,
+      "channels": {
+        "Digital (SMS + app onboarding)": {
+          "cost": 10,
+          "factor": 0.05
+        },
+        "Agent visit": {
+          "cost": 150,
+          "factor": 0.25
+        }
+      }
+    },
+    "break_even_score": {
+      "Digital (SMS + app onboarding)": 0.133,
+      "Agent visit": 0.4
+    },
+    "by_channel": {
+      "Don't contact": {
+        "prospects": 12500905.5,
+        "expected_accounts": 0.0,
+        "spend_kes": 0.0,
+        "cost_per_account_kes": NaN,
+        "profit_kes": 0.0
+      },
+      "Digital (SMS + app onboarding)": {
+        "prospects": 2141394.7,
+        "expected_accounts": 29748.3,
+        "spend_kes": 21413946.6,
+        "cost_per_account_kes": 719.8,
+        "profit_kes": 23208446.6
+      },
+      "Agent visit": {
+        "prospects": 2048002.8,
+        "expected_accounts": 321684.8,
+        "spend_kes": 307200422.1,
+        "cost_per_account_kes": 955.0,
+        "profit_kes": 175326717.6
+      }
+    },
+    "contacted_millions": 4.189,
+    "contacted_share_of_prospects": 0.251,
+    "expected_accounts": 351433,
+    "spend_kes_millions": 328.6,
+    "cost_per_account_kes": 935.0,
+    "profit_kes_millions": 198.5,
+    "random_agent_cost_per_account_kes": 3542.0,
+    "women_share": {
+      "prospects": 0.576,
+      "contacted": 0.54
+    }
+  },
+  "top_counties": {
+    "Nairobi City": {
+      "expected_accounts": 48519.0,
+      "cost_per_account_kes": 949.0
+    },
+    "Kiambu": {
+      "expected_accounts": 45715.0,
+      "cost_per_account_kes": 903.0
+    },
+    "Nakuru": {
+      "expected_accounts": 15562.0,
+      "cost_per_account_kes": 944.0
+    },
+    "Uasin Gishu": {
+      "expected_accounts": 14483.0,
+      "cost_per_account_kes": 915.0
+    },
+    "Meru": {
+      "expected_accounts": 14055.0,
+      "cost_per_account_kes": 943.0
+    },
+    "Kajiado": {
+      "expected_accounts": 13714.0,
+      "cost_per_account_kes": 927.0
+    },
+    "Murang'a": {
+      "expected_accounts": 13396.0,
+      "cost_per_account_kes": 1009.0
+    },
+    "Mombasa": {
+      "expected_accounts": 11980.0,
+      "cost_per_account_kes": 924.0
+    },
+    "Bomet": {
+      "expected_accounts": 11064.0,
+      "cost_per_account_kes": 924.0
+    },
+    "Machakos": {
+      "expected_accounts": 10853.0,
+      "cost_per_account_kes": 915.0
+    }
+  },
+  "pilot": {
+    "Digital (SMS + app onboarding)": {
+      "expected_conversion": 0.0139,
+      "holdout_conversion_assumed": 0.005,
+      "prospects_per_arm_full_uplift": 1749,
+      "prospects_per_arm_half_uplift": 5558
+    },
+    "Agent visit": {
+      "expected_conversion": 0.1571,
+      "holdout_conversion_assumed": 0.005,
+      "prospects_per_arm_full_uplift": 35,
+      "prospects_per_arm_half_uplift": 83
+    }
+  },
+  "top_drivers": {
+    "Age": 0.599,
+    "Wealth quintile": 0.359,
+    "App skills": 0.329,
+    "Education": 0.316,
+    "NHIF / SHA member": 0.298,
+    "Internet use": 0.273,
+    "County": 0.266,
+    "Non-bank products held": 0.251
+  }
+}
